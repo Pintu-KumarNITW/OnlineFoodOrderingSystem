@@ -1,2 +1,170 @@
-# OnlineFoodOrderingSystem
-A MySQL-based Online Food Ordering System database project with SQL queries, schema, and ER diagram.
+# 🍔 Online Food Ordering System | MySQL Database Project
+
+<p align="center">
+  <img src="Cover%20Image.png" alt="Online Food Ordering System" width="850"/>
+</p>
+
+<p align="center">
+  <b>A Relational Database Management System (RDBMS) Project using MySQL</b>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Database-MySQL-blue?style=for-the-badge&logo=mysql&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Language-SQL-orange?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Project-DBMS-green?style=for-the-badge"/>
+</p>
+
+## 📌 Project Overview
+
+The **Online Food Ordering System** is a database management project developed using MySQL to manage the core operations of an online food ordering platform.
+
+The project focuses on designing and implementing a structured relational database to handle customers, restaurants, food menus, orders, and payments efficiently.
+
+It demonstrates practical applications of DBMS concepts, including database design, table relationships, SQL queries, normalization, joins, constraints, stored procedures, and indexing.
+
+## 🎯 Project Objectives
+
+- Design a structured relational database for an online food ordering platform.
+- Manage customer, restaurant, menu, order, and payment information.
+- Establish relationships between entities using primary and foreign keys.
+- Perform data retrieval and manipulation using SQL queries.
+- Apply database normalization to reduce redundancy.
+- Improve query performance through indexing and optimized SQL operations.
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| MySQL | Relational Database Management System |
+| SQL | Database queries and operations |
+| ER Diagram | Database structure and relationships |
+| DFD | Data flow representation |
+| Use Case Diagram | System functionality representation |
+
+## 🗂️ Database Modules
+
+The database is organized around the following major entities:
+
+- **Customers:** Stores customer information.
+- **Restaurants:** Maintains restaurant details.
+- **Menus:** Manages food items, prices, and menu information.
+- **Orders:** Maintains customer order details and order information.
+- **Payments:** Stores payment-related information.
+
+## ✨ Key Features
+
+- Relational database design with multiple interconnected tables.
+- Primary key and foreign key constraints.
+- SQL operations including INSERT, UPDATE, DELETE, and SELECT.
+- Complex queries using JOIN operations.
+- Aggregate functions and GROUP BY clauses.
+- Subqueries for advanced data retrieval.
+- Stored procedures for reusable database operations.
+- Indexing for improved query performance.
+- Database normalization to maintain data consistency.
+
+## 📊 Database Design & Diagrams
+
+### 1. Entity Relationship Diagram (ER Diagram)
+
+The ER diagram illustrates the entities, attributes, primary keys, foreign keys, and relationships within the database.
+
+<p align="center">
+  <img src="er%20diagram.png" alt="Entity Relationship Diagram" width="850"/>
+</p>
+
+### 2. Data Flow Diagram (DFD)
+
+The Data Flow Diagram represents how information moves between customers, restaurants, orders, and the database.
+
+<p align="center">
+  <img src="Data%20flow%202.png" alt="Data Flow Diagram" width="850"/>
+</p>
+
+### 3. Use Case Diagram
+
+The Use Case Diagram represents the major interactions between system users and the online food ordering platform.
+
+<p align="center">
+  <img src="Use%20Case%20Diagram.png" alt="Use Case Diagram" width="850"/>
+</p>
+
+## ⚙️ How to Run the Project
+
+Follow these steps to execute the project on your local machine.
+
+**Step 1: Clone the Repository**
+
+```bash
+git clone https://github.com/Pintu-KumarNITW/OnlineFoodOrderingSystem.git
+```
+
+**Step 2: Navigate to the Project Directory**
+
+```bash
+cd OnlineFoodOrderingSystem
+```
+
+**Step 3: Open MySQL Workbench**
+
+Open MySQL Workbench or your preferred MySQL client.
+
+**Step 4: Execute the SQL File**
+
+Open `final code.sql` and execute the SQL script to create and populate the database.
+
+**Step 5: Verify the Database**
+
+Run queries to explore the tables and retrieve the required information.
+
+## 📁 Project Structure
+
+```text
+OnlineFoodOrderingSystem/
+│
+├── Cover Image.png
+├── Data flow 2.png
+├── Use Case Diagram.png
+├── er diagram.png
+├── final code.sql
+└── README.md
+```
+
+## 📚 Concepts Demonstrated
+
+- Relational Database Design
+- Entity Relationship Modelling
+- Database Normalization
+- Primary and Foreign Keys
+- SQL Joins
+- Subqueries
+- Aggregate Functions
+- Stored Procedures
+- Indexing
+- Data Manipulation and Retrieval
+
+## 🚀 Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Designing and implementing relational databases.
+- Understanding relationships between multiple database entities.
+- Writing SQL queries for real-world business scenarios.
+- Managing structured data using MySQL.
+- Applying DBMS concepts to solve practical problems.
+- Understanding the importance of data consistency and query optimization.
+
+## 👨‍💻 Author
+
+**Pintu Kumar**
+
+B.Tech | Electrical & Electronics Engineering  
+National Institute of Technology, Warangal
+
+- GitHub: [Pintu-KumarNITW](https://github.com/Pintu-KumarNITW)
+
+---
+
+<p align="center">
+  ⭐ If you find this project useful, consider giving it a star!
+</p>
