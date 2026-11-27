@@ -45,11 +45,13 @@ It demonstrates practical applications of DBMS concepts, including database desi
 
 The database is organized around the following major entities:
 
-- **Customers:** Stores customer information.
-- **Restaurants:** Maintains restaurant details.
-- **Menus:** Manages food items, prices, and menu information.
-- **Orders:** Maintains customer order details and order information.
-- **Payments:** Stores payment-related information.
+- **Customers:** Stores customer profiles and addresses (passwords stored as hashes).
+- **Restaurants:** Maintains restaurant details, timings and rating.
+- **Menu Items:** Manages food items, prices, categories and availability.
+- **Orders & Order Items:** Order header plus line items (price snapshot per item).
+- **Payments:** Payment method, status and amount per order.
+- **Delivery Partners:** Rider details and Available/Busy status.
+- **Reviews:** Customer ratings and comments per restaurant.
 
 ## ✨ Key Features
 
@@ -60,8 +62,38 @@ The database is organized around the following major entities:
 - Aggregate functions and GROUP BY clauses.
 - Subqueries for advanced data retrieval.
 - Stored procedures for reusable database operations.
+- Triggers for validation and automation (order totals, restaurant ratings, rider availability).
+- Views for reporting, cursors, and stored functions (GST bill, revenue, age, etc.).
+- Transactions with COMMIT, ROLLBACK and SAVEPOINT.
 - Indexing for improved query performance.
 - Database normalization to maintain data consistency.
+
+## 🧠 Design Notes
+
+- **Passwords** are stored as hashes (`Password_Hash`, SHA2 in the sample data). A real application would hash with bcrypt/argon2 in the app layer.
+- **Order totals** are never typed by hand: triggers on `Order_Item` keep `Orders.Total_Amount = SUM(quantity x price)`.
+- **`Order_Item.Price`** is a snapshot of the menu price at order time, so later price changes do not alter old orders.
+- **Restaurant rating** is a deliberate denormalization, kept up to date by a trigger after each review.
+- **Rider status** is automatic: Busy when assigned, Available again only after their last active order is Delivered or Cancelled.
+- **Payments:** an order can have several payment attempts (for example Failed, then Paid), so the relationship is one-to-many.
+- `Place_New_Customer_Order` validates the item, restaurant and rider, then runs customer + order + item creation as one transaction that rolls back on any error.
+
+## 🔍 Sample Queries
+
+```sql
+-- Revenue of delivered orders per restaurant
+SELECT Restaurant_Name(Restaurant_ID) AS Restaurant, Restaurant_Revenue(Restaurant_ID) AS Revenue
+FROM Restaurant ORDER BY Revenue DESC;
+
+-- Active orders through a view
+SELECT * FROM Order_Details_View WHERE Order_Status NOT IN ('Delivered','Cancelled');
+
+-- Bill with 5% GST for one order
+SELECT Total_Amount, Final_Bill(Total_Amount) AS Bill_With_GST FROM Orders WHERE Order_ID = 1;
+
+-- Available riders
+CALL Available_Delivery();
+```
 
 ## 📊 Database Design & Diagrams
 
